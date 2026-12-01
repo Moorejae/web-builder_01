@@ -1,0 +1,8 @@
+{
+  "name": "Brazil Islands",
+  "description": "Explore Brazil's iconic tropical islands—Fernando de Noronha, Ilha Grande, Ilhabela, and Ilha do Mel—through an interactive coastal showcase and curated trip planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

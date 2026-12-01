@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6FAFA;
+    color: #102A28;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Gentle shoreline wave shimmer on the aerial hero */
+@keyframes shoreWash {
+  0% {
+    transform: translateY(12px) scaleY(0.96);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateY(-14px) scaleY(1.06);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translateY(12px) scaleY(0.96);
+    opacity: 0.42;
+  }
+}
+
+@keyframes shoreWashSecondary {
+  0% {
+    transform: translateY(-8px) translateX(-1%);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(16px) translateX(1%);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-8px) translateX(-1%);
+    opacity: 0.25;
+  }
+}
+
+@keyframes wingBeat {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.76) rotate(-4deg);
+  }
+}
+
+@keyframes macawGlideLarge {
+  0% {
+    transform: translate(-18vw, 14vh) rotate(-14deg) scale(0.92);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(112vw, -22vh) rotate(-10deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes macawGlideSmall {
+  0% {
+    transform: translate(-10vw, 24vh) rotate(-18deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.96;
+  }
+  85% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate(106vw, -12vh) rotate(-12deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.animate-shore-wash {
+  animation: shoreWash 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-shore-wash-secondary {
+  animation: shoreWashSecondary 8.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-wing-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wingBeat 0.58s ease-in-out infinite;
+}
+
+.animate-macaw-large {
+  animation: macawGlideLarge 6.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.animate-macaw-small {
+  animation: macawGlideSmall 5.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes cardSwapIn {
+  0% {
+    opacity: 0;
+    transform: translateX(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes detailExpandIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sidebarSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes introTitleRise {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-swap {
+  animation: cardSwapIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-detail-expand {
+  animation: detailExpandIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sidebar-slide {
+  animation: sidebarSlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-slide {
+  animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-rise {
+  animation: introTitleRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shore-wash,
+  .animate-shore-wash-secondary,
+  .animate-wing-beat,
+  .animate-macaw-large,
+  .animate-macaw-small,
+  .animate-card-swap,
+  .animate-detail-expand,
+  .animate-sidebar-slide,
+  .animate-drawer-slide,
+  .animate-intro-rise {
+    animation: none !important;
+  }
+}
